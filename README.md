@@ -2,7 +2,7 @@
 
 Convert a PDF to Markdown on your own machine using IvyPdf and Layout. Tables become Markdown tables, and headings and paragraphs follow the document's reading order. There is no server or upload step.
 
-IvyMarkdown is free to use for development, testing and evaluation. Production use requires an appropriate IvyPdf license. There is no activation, license key or license prompt. All license categories have the same functionality. See the repository's [license terms](../../../PdfPreview/LICENSE.txt).
+IvyMarkdown is free to use for development, testing and evaluation. Production use requires an appropriate IvyPdf license. There is no activation, license key or license prompt. All license categories have the same functionality. See the repository's [license terms](IvyPdf-LICENSE.txt).
 
 ## Run from source
 
@@ -31,7 +31,7 @@ Exit codes are 0 for success, 2 for invalid arguments/pages, 3 for input/output 
 
 ## Build and package
 
-The example currently builds against the repository projects by default. You can also build against the stable IvyPdf.Layout package:
+The example builds against the stable IvyPdf.Layout package:
 
 ```sh
 dotnet build src -c Release -p:UseRepositoryProjects=false -p:IvyPdfPackageVersion=1.71.0
