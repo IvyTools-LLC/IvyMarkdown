@@ -59,3 +59,5 @@ The global tool needs .NET 8. Self-contained builds include the runtime. Keep th
 ## How it works
 
 The implementation reads the PDF with `IvyDocumentReader.ReadPdf`, creates a `PdfParser`, builds Layout with its bundled models and calls `parser.ToMarkdown`. The document is disposed after conversion; `PdfParser` itself is not disposable. Export respects the header/footer filter and selected pages. No templates, editor, experimental table engines or web services are involved.
+
+[IvyTools website](https://ivytools.net/)
