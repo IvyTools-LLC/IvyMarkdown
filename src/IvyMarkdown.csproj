@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>ivymarkdown</ToolCommandName>
+    <PackageId>IvyMarkdown</PackageId>
+    <Version>1.71.0-preview.1</Version>
+    <Authors>IvyTools</Authors>
+    <Description>Convert PDFs to Markdown locally with IvyPdf and Layout.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+    <UseRepositoryProjects Condition="'$(UseRepositoryProjects)' == ''">false</UseRepositoryProjects>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseRepositoryProjects)' == 'true'">
+    <ProjectReference Include="../../../src/IvyPdf.Layout/IvyPdf.Layout.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseRepositoryProjects)' != 'true'">
+    <PackageReference Include="IvyPdf.Layout" Version="1.71.0" />
+  </ItemGroup>
+  <!-- Native NuGet packages also carry large debugging symbols; they are not needed to run this tool. -->
+  <Target Name="ExcludeToolDebugSymbols" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Include="../IvyPdf-LICENSE.txt" Pack="true" PackagePath="/LICENSE.txt" />
+    <InternalsVisibleTo Include="IvyMarkdown.Tests" />
+  </ItemGroup>
+</Project>

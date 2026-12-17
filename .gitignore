@@ -1,0 +1,9 @@
+artifacts/
+bin/
+obj/
+report.md
+
+bin/
+obj/
+artifacts/
+.vs/
